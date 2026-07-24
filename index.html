@@ -1,0 +1,1110 @@
+<style>
+  .ds-root {
+    --amber: #ffb71c;
+    --amber-dark: #e0a013;
+    --ink-black: #292929;
+    --navy: #292929;
+    --navy-soft: #5c5c5c;
+    --teal: #b07d10;
+    --ink: #292929;
+    --ink-soft: #6f6f6f;
+    --paper: #ffffff;
+    --paper-alt: #faf7ef;
+    --line: #e7e2d6;
+    --match: #b07d10;
+    --match-soft: #fff3d6;
+    --caution: #a5761a;
+    --caution-soft: #fff6e0;
+    --expired: #9a6a2a;
+    --expired-soft: #f5ead2;
+    --bot-bg: #f4f0e6;
+    --user-bg: #292929;
+    --orange: #ffb71c;
+    --orange-dark: #e0a013;
+    --sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --display: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    padding: 0 0 60px;
+    max-width: 860px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  .ds-root * { box-sizing: border-box; }
+
+  /* top social bar */
+  .ds-topbar {
+    background: var(--navy);
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 6px 20px;
+    font-size: 11px;
+    color: #cdd8e4;
+  }
+  .ds-topbar span { opacity: .85; }
+
+  /* header / logo */
+  .ds-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 3px solid var(--orange);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ds-logo { display: flex; align-items: center; gap: 12px; }
+  .ds-logo-img { height: 52px; width: auto; display: block; }
+  .ds-logo .tag { font-size: 12px; color: var(--ink-soft); align-self: center; }
+  .ds-navhint {
+    font-size: 11px; color: var(--ink-soft);
+    border: 1px solid var(--line); border-radius: 20px; padding: 5px 12px;
+  }
+
+  /* hero */
+  .ds-hero {
+    background: linear-gradient(135deg, #fff7e2 0%, #faf7ef 100%);
+    padding: 30px 24px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ds-eyebrow {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--orange-dark); font-weight: 700; margin: 0 0 8px;
+  }
+  .ds-h1 {
+    font-family: var(--display); font-size: 32px; font-weight: 800;
+    margin: 0 0 6px; letter-spacing: -0.02em; color: var(--navy);
+  }
+  .ds-h1 .accent { color: var(--orange); }
+  .ds-sub { color: var(--navy-soft); font-size: 14.5px; margin: 0 0 16px; max-width: 60ch; }
+  .ds-counter {
+    display: inline-flex; align-items: baseline; gap: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 16px; box-shadow: 0 1px 3px rgba(27,58,91,.06);
+  }
+  .ds-counter b { font-size: 22px; color: var(--orange); font-weight: 800; }
+  .ds-counter span { font-size: 12px; color: var(--ink-soft); }
+
+  .ds-body-pad { padding: 22px 24px 0; }
+
+  .ds-disclaimer {
+    border: 1px solid var(--caution-soft);
+    border-left: 4px solid var(--orange);
+    background: var(--caution-soft);
+    padding: 11px 15px; font-size: 12.5px; color: #7a5200;
+    margin-bottom: 22px; border-radius: 6px;
+  }
+  .ds-disclaimer b { color: #5c3d00; }
+
+  /* chat */
+  .ds-chat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .ds-bubble-row { display: flex; }
+  .ds-bubble-row.bot { justify-content: flex-start; }
+  .ds-bubble-row.user { justify-content: flex-end; }
+  .ds-bubble { max-width: 84%; padding: 11px 15px; border-radius: 14px; font-size: 13.5px; }
+  .ds-bubble-row.bot .ds-bubble {
+    background: var(--bot-bg); color: var(--navy); border-bottom-left-radius: 3px;
+  }
+  .ds-bubble-row.user .ds-bubble {
+    background: var(--user-bg); color: #fff; border-bottom-right-radius: 3px; font-weight: 500;
+  }
+  .ds-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 4px; }
+  .ds-option-btn {
+    font-family: var(--sans); font-size: 13.5px; padding: 10px 16px;
+    border: 1.5px solid var(--amber); background: #fffaf0; color: var(--navy);
+    border-radius: 22px; cursor: pointer; transition: all .15s ease; font-weight: 600;
+  }
+  .ds-option-btn:hover { border-color: var(--orange-dark); color: var(--orange-dark); background: #fff2d6; }
+  .ds-restart {
+    font-size: 12px; color: var(--navy-soft); background: #fff;
+    border: 1.5px solid var(--line); border-radius: 22px; padding: 8px 14px;
+    cursor: pointer; margin-top: 4px; font-weight: 500;
+  }
+  .ds-restart:hover { border-color: var(--orange); color: var(--orange-dark); }
+
+  .ds-results-label {
+    font-size: 16px; font-weight: 800; color: var(--navy);
+    margin: 26px 0 14px; display: flex; align-items: center; gap: 12px;
+  }
+  .ds-results-label::after {
+    content: ''; flex: 1; border-bottom: 2px solid var(--orange); opacity: .3;
+  }
+
+  .ds-card {
+    border: 1px solid var(--line); background: #fff; border-radius: 10px;
+    margin-bottom: 16px; overflow: hidden; box-shadow: 0 1px 4px rgba(27,58,91,.05);
+  }
+  .ds-card-head {
+    padding: 16px 18px 12px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
+  }
+  .ds-card-title { font-family: var(--display); font-size: 17.5px; font-weight: 700; margin: 0 0 3px; color: var(--navy); }
+  .ds-card-org { font-size: 12.5px; color: var(--ink-soft); }
+  .ds-badge {
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 5px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+  .ds-badge.open { background: var(--match-soft); color: #1a7a7a; }
+  .ds-badge.expired { background: var(--expired-soft); color: var(--expired); }
+  .ds-badge.article { background: var(--caution-soft); color: var(--caution); }
+
+  .ds-card-body { padding: 14px 18px 6px; }
+  .ds-desc {
+    font-size: 13.5px; color: var(--ink); line-height: 1.5;
+    margin: 0 0 10px;
+  }
+  .ds-match-note {
+    font-size: 11.5px; color: var(--ink-soft); font-weight: 600;
+    margin: 0 0 12px;
+  }
+  .ds-crit-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--ink-soft); margin: 0 0 6px;
+  }
+  .ds-criteria { list-style: none; margin: 0 0 12px; padding: 0; }
+  .ds-criteria li {
+    font-size: 13px; padding: 6px 0 6px 24px; position: relative; border-bottom: 1px solid var(--paper-alt);
+  }
+  .ds-criteria li:last-child { border-bottom: none; }
+  .ds-criteria li::before {
+    content: '✓'; position: absolute; left: 0; top: 6px; color: var(--teal); font-weight: 800;
+  }
+  .ds-criteria.extra li::before { content: '!'; color: var(--caution); font-weight: 800; }
+  .ds-criteria .req { color: var(--ink-soft); font-size: 12px; display: block; margin-top: 1px; }
+
+  .ds-meta-row {
+    display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: var(--ink-soft);
+    padding: 8px 0 14px; border-top: 1px solid var(--paper-alt); margin-top: 4px;
+  }
+  .ds-meta-row div span {
+    display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--ink-soft); font-weight: 600; margin-bottom: 2px;
+  }
+  .ds-meta-row div b { color: var(--navy); font-weight: 700; font-size: 13px; }
+
+  .ds-recurring-note, .ds-article-note {
+    font-size: 12.5px; color: #7a5200; background: var(--caution-soft);
+    margin: 0 18px 14px; border-radius: 6px; padding: 11px 13px;
+  }
+  .ds-recurring-note { color: var(--expired); background: var(--expired-soft); }
+
+  .ds-card-footer {
+    padding: 12px 18px 16px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    background: var(--paper-alt);
+  }
+  .ds-cta {
+    font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--ink-black);
+    background: var(--amber); text-decoration: none; padding: 9px 16px; border-radius: 22px;
+    transition: background .15s ease;
+  }
+  .ds-cta:hover { background: var(--amber-dark); }
+  .ds-card-link {
+    display: inline-block; margin-top: 8px; font-family: var(--sans);
+    font-size: 12.5px; font-weight: 700; color: var(--amber-dark);
+    text-decoration: none; border-bottom: 1.5px solid var(--amber);
+  }
+  .ds-card-link:hover { color: var(--ink-black); }
+  .ds-source { font-size: 11.5px; color: var(--navy-soft); }
+
+  .ds-scope-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; border-radius: 20px;
+    padding: 5px 11px; margin: 2px 0 10px;
+  }
+  .ds-scope-label.residence { background: #eef3f8; color: var(--navy); }
+  .ds-scope-label.study { background: #e0f4f4; color: #1a7a7a; }
+  .ds-scope-label.wide { background: #fff2dc; color: var(--caution); }
+
+  .ds-tier-head {
+    font-size: 14px; font-weight: 800; color: var(--navy);
+    margin: 22px 0 14px; padding: 12px 16px; border-radius: 8px;
+    background: var(--match-soft); border-left: 5px solid var(--amber);
+  }
+  .ds-tier-note { display: block; margin-top: 3px; font-weight: 500; color: var(--navy-soft); font-size: 12.5px; }
+
+  .ds-footer {
+    margin: 28px 24px 0; padding: 18px 0 0; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--ink-soft);
+  }
+  .ds-footer .copyright { margin-top: 10px; color: var(--navy-soft); font-weight: 600; }
+
+  /* wyróżniony przycisk potwierdzenia w osobnej linii */
+  .ds-confirm-row { margin: 8px 0 4px; }
+  .ds-confirm-btn {
+    font-family: var(--sans); font-size: 14px; font-weight: 700;
+    padding: 11px 22px; border: none; border-radius: 24px;
+    background: var(--amber); color: var(--ink-black); cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255,183,28,.35); transition: background .15s ease, opacity .15s ease;
+  }
+  .ds-confirm-btn:hover:not(:disabled) { background: var(--amber-dark); }
+  .ds-confirm-btn:disabled { cursor: default; box-shadow: none; }
+
+  /* Safari: pozwól blokowi tekstu kurczyć się w flexie i zawijać długie słowa */
+  .ds-card-head > div { min-width: 0; }
+  .ds-card-title, .ds-card-org { overflow-wrap: anywhere; }
+
+  /* wyraźne oddzielenie sekcji lokalnej — inny kolor niż tier ogólnopolski */
+  .ds-tier-head.local {
+    background: #e6eef6; border-left: 5px solid var(--navy);
+    border-radius: 8px; padding: 13px 16px; margin: 32px 0 14px; color: var(--navy);
+    position: relative;
+  }
+  .ds-tier-head.local::before {
+    content: '📍 '; font-size: 15px;
+  }
+  .ds-tier-head.local .ds-tier-note { color: var(--navy-soft); }
+
+  /* wyrazisty komunikat, gdy nie ma otwartych naborów */
+  .ds-empty-banner {
+    background: var(--match-soft); border: 1px solid #ecd9a6; border-left: 5px solid var(--amber);
+    border-radius: 10px; padding: 14px 16px; margin: 4px 0 18px;
+  }
+  .ds-empty-banner b { display: block; font-size: 14.5px; color: var(--navy); margin-bottom: 4px; }
+  .ds-empty-banner span { font-size: 13px; color: var(--ink-soft); }
+</style>
+
+<div class="ds-root">
+  <div class="ds-topbar">
+    <span>Facebook</span><span>Instagram</span><span>Newsletter</span>
+  </div>
+  <div class="ds-header">
+    <div class="ds-logo">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIoAAAByCAYAAACMRkkQAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMDY3IDc5LjE1Nzc0NywgMjAxNS8wMy8zMC0yMzo0MDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTUgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjAxRkIzMDVCQUQ0OTExRTU5ODUzQkM2NjA2MjQzOTdCIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjAxRkIzMDVDQUQ0OTExRTU5ODUzQkM2NjA2MjQzOTdCIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6MDFGQjMwNTlBRDQ5MTFFNTk4NTNCQzY2MDYyNDM5N0IiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6MDFGQjMwNUFBRDQ5MTFFNTk4NTNCQzY2MDYyNDM5N0IiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4Bd8SWAAANlUlEQVR42uxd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" alt="Moje Stypendium" class="ds-logo-img" />
+      <span class="tag">rozpędzamy marzenia</span>
+    </div>
+    <div class="ds-navhint">Prototyp asystenta · Fundacja Dobra Sieć</div>
+  </div>
+
+  <div class="ds-hero">
+    <h1 class="ds-h1">Znajdźmy stypendium <span class="accent">dla Ciebie</span></h1>
+    <p class="ds-sub">Odpowiedz na 3 krótkie pytania, a przejrzę bazę i pokażę pasujące programy — z opisem, źródłem i terminem. Ostateczne warunki zawsze sprawdzisz u organizatora.</p>
+    <div class="ds-counter"><b>32</b><span>aktualnych ofert w tej próbce bazy</span></div>
+  </div>
+
+  <div class="ds-body-pad">
+    <div class="ds-disclaimer">
+      <b>To nie jest decyzja o przyznaniu stypendium.</b> Dopasowanie jest orientacyjne, liczone wyłącznie na podstawie Twoich odpowiedzi i pól ze strukturalnej bazy. Zawsze sprawdź dokładne warunki u organizatora przed złożeniem wniosku.
+    </div>
+
+    <div id="ds-chat" class="ds-chat"></div>
+    <p class="ds-results-label" id="ds-results-label" style="display:none;">Propozycje</p>
+    <div id="ds-results-box"></div>
+  </div>
+
+  <div class="ds-footer">
+    Dane: licencjonowany podzbiór bazy Moje Stypendium (mojestypendium.pl). Wszystkie kryteria z ptaszkiem pochodzą z Twoich odpowiedzi zestawionych z polami rekordu (grupa docelowa / zasięg / rodzaj); kryteria ze znakiem „!" to dodatkowe wymogi organizatora, których bot nie sprawdza automatycznie — model formułuje tylko zdanie na podstawie tych pól, nie dopisuje własnych warunków.
+    <div class="copyright">Prototyp demonstracyjny · Copyright © 2006–2026 Fundacja Dobra Sieć</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---- structured data: only fields taken verbatim from the licensed dataset ----
+  // 'desc' = krótki opis wsparcia. Dla rekordów p100xxx pochodzi wprost z pola 'opis'
+  // bazy Moje Stypendium (pierwsze zdanie, bez zmian merytorycznych). Dla rekordów
+  // kurowanych ręcznie zbudowany z już potwierdzonych pól rekordu. Model nie dopisuje
+  // tu treści merytorycznej — nie wymyśla kryteriów, kwot ani terminów.
+  const DB = [
+    {
+      id: 'pomostowe', status: 'open',
+      desc: 'Roczne stypendium na I rok studiów dla maturzystów z małych miejscowości, o dobrych wynikach i w trudniejszej sytuacji materialnej.',
+      scope: 'wide', place: null, by: ['other'],
+      title: 'Program Stypendiów Pomostowych',
+      org: 'Fundacja Edukacyjna Przedsiębiorczości',
+      role: ['student'], region: ['ogólnopolskie'], type: ['naukowe','socjalne'],
+      amount: '10 000 zł / rok (10 rat)', deadline: '17.08.2026', updated: '30.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendiow-pomostowych-3/',
+      extra: [
+        {label:'Maturzysta z 2026 r.', req:'Wymóg: matura zdana w 2026 r.'},
+        {label:'Miejscowość do 20 tys. mieszkańców', req:'Wymóg: wieś lub miasto do 20 tys. mieszkańców'},
+        {label:'Dochód na osobę ≤ 3 124 zł brutto', req:'Wymóg dochodowy organizatora'},
+      ]
+    },
+    {
+      id: 'uniejow', status: 'open',
+      desc: 'Jednorazowe stypendium gminy Uniejów za dobre wyniki w nauce dla uczniów i studentów związanych z gminą.',
+      scope: 'local', place: 'gm. Uniejów', by: ['residence'],
+      title: 'Stypendium Burmistrza Miasta Uniejów',
+      org: 'Urząd Miasta Uniejów',
+      role: ['uczen','student'], region: ['łódzkie'], type: ['naukowe'],
+      amount: 'jednorazowe, kwota ustalana przez Urząd', deadline: '31.07.2026', updated: '30.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-burmistrza-miasta-uniejow/',
+      extra: [
+        {label:'Zameldowanie na terenie gminy Uniejów', req:'Wymóg organizatora'},
+        {label:'Średnia ≥ 4,75 (uczniowie) / ≥ 4,50 (studenci)', req:'Próg średniej ocen'},
+      ]
+    },
+    {
+      id: 'start2star', status: 'open',
+      desc: 'Stypendium na cały okres studiów dla zdolnych maturzystów w trudnej sytuacji materialnej, wypłacane co miesiąc.',
+      scope: 'wide', place: null, by: ['other'],
+      title: 'Indeks Start2Star',
+      org: 'Fundacja Jolanty i Leszka Czarneckich',
+      role: ['student'], region: ['ogólnopolskie'], type: ['naukowe','socjalne'],
+      amount: '1 600 zł brutto / mies. przez cały okres studiów', deadline: '31.07.2026', updated: '09.02.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/indeks-start2star-2-2/',
+      extra: [
+        {label:'Matura w danym roku + rozpoczęcie studiów', req:'Wymóg organizatora'},
+        {label:'Ocena komisji: „najzdolniejszy i najbardziej aktywny"', req:'Kryterium jakościowe, nieautomatyczne'},
+      ]
+    },
+    {
+      id: 'skokwmarzenia', status: 'open',
+      desc: 'Roczne wsparcie finansowe dla młodych osób ze szczególnym talentem sportowym.',
+      scope: 'wide', place: null, by: ['other'],
+      title: 'Fundusz stypendialny Skok w marzenia',
+      org: 'Fundacja Moniki Pyrek',
+      role: ['uczen','student'], region: ['ogólnopolskie'], type: ['sportowe'],
+      amount: '10 000 zł / rok (raty miesięczne)', deadline: '31.07.2026', updated: '03.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/fundusz-stypendialny-skok-w-marzenia-3/',
+      extra: [
+        {label:'Wiek 16–25 lat', req:'Wymóg wiekowy'},
+        {label:'Wybitny talent sportowy — ocena komisji', req:'Kryterium jakościowe, nieautomatyczne'},
+      ]
+    },
+    {
+      id: 'olsztyn', status: 'open',
+      desc: 'Stypendia powiatu olsztyńskiego dla uczniów i studentów za osiągnięcia naukowe, sportowe lub artystyczne.',
+      scope: 'local', place: 'pow. olsztyński', by: ['residence'],
+      title: 'Stypendia Fundacji Fundusz Ziemi Olsztyńskiej 2026/2027',
+      org: 'Fundacja Fundusz Ziemi Olsztyńskiej',
+      role: ['uczen','student'], region: ['warmińsko-mazurskie'], type: ['naukowe','sportowe','artystyczne'],
+      amount: 'zależna od kategorii (progi ustala organizator)', deadline: '07.08.2026', updated: '04.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendia-fundacji-fundusz-ziemi-olsztynskiej-2026-2027/',
+      extra: [
+        {label:'Zameldowanie w powiecie olsztyńskim', req:'Wymóg organizatora'},
+        {label:'Próg średniej ocen zależny od kategorii i etapu edukacji', req:'Np. 5,25 / 4,85 — sprawdź dokładnie'},
+      ]
+    },
+    {
+      id: 'cordare', status: 'open',
+      desc: 'Wsparcie dla zdolnych uczniów i studentów z okolic Tarnowa i Nowego Sącza będących w trudnej sytuacji materialnej.',
+      scope: 'local', place: 'okolice Tarnowa i Nowego Sącza', by: ['residence'],
+      title: 'Stypendia Fundacji CORDARE',
+      org: 'Fundacja CORDARE',
+      role: ['uczen','student'], region: ['małopolskie','podkarpackie'], type: ['naukowe','socjalne','sportowe','artystyczne'],
+      amount: 'zależna od budżetu Fundacji w danym roku', deadline: '31.07.2026', updated: 'nieznana (brak w rekordzie)',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendia-fundacji-cordare-4/',
+      extra: [
+        {label:'Zamieszkanie w wybranych powiatach (m.in. tarnowski, dąbrowski, nowosądecki, Tarnów, Nowy Sącz)', req:'Wymóg geograficzny — węższy niż całe województwo'},
+        {label:'Trudna sytuacja materialna', req:'Wymóg organizatora'},
+      ]
+    },
+    {
+      id: 'mpwik', status: 'open',
+      desc: 'Stypendium dla studentów wybranych warszawskich uczelni, powiązane z tematyką działalności MPWiK.',
+      scope: 'study', place: 'PW, WAT, UKSW lub UW', by: ['study'],
+      title: 'Program stypendialny MPWiK w Warszawie',
+      org: 'MPWiK w m.st. Warszawie S.A.',
+      role: ['student'], region: ['mazowieckie'], type: ['naukowe'],
+      amount: 'ustalana indywidualnie', deadline: '30.07.2026', updated: '08.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendialny-mpwik-w-warszawie/',
+      extra: [
+        {label:'Studia na PW, WAT, UKSW lub UW', req:'Silne ograniczenie — sprawdź, czy Twoja uczelnia się kwalifikuje'},
+        {label:'Min. III rok studiów, praca dot. działalności MPWiK', req:'Wymóg tematyczny'},
+      ]
+    },
+    {
+      id: 'zukowo', status: 'expired',
+      desc: 'Gminne stypendium dla uczniów z Żukowa za wyniki w nauce oraz osiągnięcia artystyczne i sportowe.',
+      scope: 'local', place: 'gm. Żukowo', by: ['residence'],
+      title: 'Stypendium Rady Miejskiej i Burmistrza Gminy Żukowo',
+      org: 'Urząd Gminy w Żukowie',
+      role: ['uczen'], region: ['pomorskie'], type: ['naukowe','artystyczne','sportowe'],
+      amount: 'min. 50 zł / mies. (2 transze)', deadline: 'Nabór zamknięty 20.07.2026', updated: '02.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-rady-miejskiej-i-burmistrza-gminy-zukowo/',
+      recurring: 'Ten nabór jest już zamknięty, ale program zwykle wraca co roku. Zanotuj podobny termin latem 2027 i potwierdź datę w Urzędzie Gminy Żukowo.',
+      extra: []
+    },
+    {
+      id: 'zdolnyslask', status: 'open',
+      desc: 'Wojewódzki program dla uczniów z Dolnego Śląska wyróżniających się w nauce, sztuce, sporcie lub działalności społecznej.',
+      scope: 'local', place: 'woj. dolnośląskie (zameldowanie + nauka)', by: ['residence','study'],
+      title: 'Program Stypendialny „zDolny Śląsk” 2026/2027',
+      org: 'Fundacja Edukacji Międzynarodowej / Samorząd Woj. Dolnośląskiego',
+      role: ['uczen'], region: ['dolnośląskie'], type: ['naukowe','artystyczne','sportowe','inne'],
+      amount: 'od 3 500 zł do wyższych kwot, zależnie od etapu edukacji', deadline: '31.07.2026', updated: '25.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendialny-zdolny-slask-2026-2027/',
+      extra: [
+        {label:'Stałe zameldowanie i nauka na terenie woj. dolnośląskiego', req:'Wymóg organizatora'},
+        {label:'Jedna kategoria do wyboru: naukowa, artystyczna, sportowa lub działalność społeczna', req:'Wniosek dotyczy tylko jednej kategorii — wybierz najsilniejszą'},
+      ]
+    },
+    {
+      id: 'grupapracuj', status: 'open',
+      desc: 'Stypendium dla studentów I roku kierunków nowych technologii, łączące dobre wyniki, sytuację materialną i zaangażowanie społeczne.',
+      scope: 'wide', place: null, by: ['other'],
+      title: 'Fundusz Stypendialny Grupy Pracuj 2026',
+      org: 'Grupa Pracuj / Fundacja Dobra Sieć',
+      role: ['student'], region: ['ogólnopolskie'], type: ['naukowe','socjalne','inne'],
+      amount: 'nieokreślona w rekordzie — szczegóły u organizatora', deadline: '03.09.2026', updated: '03.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/fundusz-stypendialny-grupy-pracuj-2026/',
+      extra: [
+        {label:'Studia dzienne na kierunkach nowych technologii (informatyka, cyberbezpieczeństwo, automatyka, robotyka i pokrewne)', req:'Silne ograniczenie kierunkowe — sprawdź, czy Twój kierunek się kwalifikuje'},
+        {label:'Dochód na osobę ≤ 3 124 zł/mies., I rok studiów, zaangażowanie społeczne', req:'Wymogi organizatora'},
+      ]
+    },
+    {
+      id: 'p100275', status: 'open',
+      desc: 'Lokalny Fundusz Stypendialny – IX edycja to program Fundacji Rozwoju Gmin „PRYM” skierowany do wybitnie zdolnych uczniów klas VII oraz tegorocznych absolwentów szkół podstawowych.',
+      scope: 'local', place: 'gm. Dłutów (pow. pabianicki, PRYM)', by: ['residence'],
+      title: 'Lokalny Fundusz Stypendialny Fundacji Rozwoju Gmin „PRYM”',
+      org: 'Fundacja Rozwoju Gmin „PRYM”',
+      role: ['uczen'], region: ['łódzkie'], type: ['naukowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '24.07.2026', updated: '30.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/lokalny-fundusz-stypendialny-fundacji-rozwoju-gmin-prym/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100637', status: 'open',
+      desc: 'Konkurs Stypendialny Warszawskiej Szkoły Reklamy jest skierowany do młodych twórców zapisujących się do WSR na nadchodzący rok szkolny.',
+      scope: 'study', place: 'Warszawska Szkoła Reklamy', by: ['study'],
+      title: 'Konkurs Stypendialny Warszawskiej Szkoły Reklamy – lipiec 2026',
+      org: 'Warszawska Szkoła Reklamy',
+      role: ['student'], region: ['ogólnopolskie'], type: ['artystyczne'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '26.07.2026', updated: '21.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/konkurs-stypendialny-warszawskiej-szkoly-reklamy-lipiec-2026/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100002', status: 'open',
+      desc: 'Program Stypendialny Grupy Eurocash „Spełniaj Marzenia!” prowadzony jest przez Fundację Grupy Eurocash.',
+      scope: 'wide', place: null, by: ['other'],
+      title: 'Program Stypendialny Grupy Eurocash „Spełniaj Marzenia!”',
+      org: 'Fundacja Grupy Eurocash',
+      role: ['uczen','student'], region: ['ogólnopolskie'], type: ['inne','naukowe','socjalne','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '31.07.2026', updated: '02.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendialny-grupy-eurocash-spelniaj-marzenia/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100519', status: 'open',
+      desc: 'Stypendium Burmistrza Miasta i Gminy Siewierz jest formą motywacyjnego wsparcia dla uzdolnionych uczniów i studentów będących mieszkańcami Gminy Siewierz.',
+      scope: 'local', place: 'gm. Siewierz', by: ['residence'],
+      title: 'Stypendium Burmistrza Miasta i Gminy Siewierz dla najzdolniejszych uczniów i stu',
+      org: 'Urząd Miasta i Gminy Siewierz',
+      role: ['uczen','student'], region: ['śląskie'], type: ['naukowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '15.08.2026', updated: '14.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-burmistrza-miasta-i-gminy-siewierz-2/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100341', status: 'open',
+      desc: 'Wójt Gminy Lubin prowadzi nabór wniosków o jednorazowe stypendium za bardzo dobre wyniki w nauce lub szczególne osiągnięcia naukowe, artystyczne i sportowe uzys',
+      scope: 'local', place: 'gm. Lubin', by: ['residence','study'],
+      title: 'Stypendium Wójta Gminy Lubin',
+      org: 'Urząd Gminy w Lubinie',
+      role: ['uczen','student'], region: ['dolnośląskie'], type: ['artystyczne','naukowe','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '31.08.2026', updated: '30.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-wojta-gminy-lubin/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100280', status: 'open',
+      desc: 'Program Stypendialny Fundacji Politechniki Łódzkiej 2026 jest skierowany do najbardziej ambitnych studentek i studentów Politechniki Łódzkiej.',
+      scope: 'study', place: 'Politechnika Łódzka', by: ['study'],
+      title: 'Program Stypendialny Fundacji Politechniki Łódzkiej 2026',
+      org: 'Fundacja Politechniki Łódzkiej',
+      role: ['student'], region: ['łódzkie'], type: ['artystyczne','inne','naukowe','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '08.09.2026', updated: '25.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendialny-fundacji-politechniki-lodzkiej-2026/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100385', status: 'open',
+      desc: 'Burmistrz Miasta Wojcieszów ogłosił nabór wniosków o stypendium na rok akademicki 2026/2027 dla studentów studiów wyższych stacjonarnych i niestacjonarnych na k',
+      scope: 'study', place: 'kier. lekarski/pielęgniarski (uczelnie w PL)', by: ['study'],
+      title: 'Stypendium Gminy Wojcieszów dla studentów kierunków medycznych',
+      org: 'Urząd Miasta w Wojcieszowie',
+      role: ['student'], region: ['dolnośląskie'], type: ['naukowe','inne'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '10.09.2026', updated: '01.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-gminy-wojcieszow-dla-studentow-kierunkow-medycznych/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100653', status: 'open',
+      desc: 'Stypendium Twórcze Burmistrza Miasta i Gminy Piaseczno na 2027 rok jest przeznaczone dla osób fizycznych mieszkających na terenie gminy Piaseczno, które zajmują',
+      scope: 'local', place: 'gm. Piaseczno', by: ['residence'],
+      title: 'Stypendium Twórcze Burmistrza Miasta i Gminy Piaseczno na 2027 rok',
+      org: 'Urząd Gminy Piaseczno',
+      role: ['uczen','student'], region: ['mazowieckie'], type: ['artystyczne'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '10.09.2026', updated: '22.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-tworcze-burmistrza-piaseczna/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100127', status: 'open',
+      desc: 'Stypendia sportowe w Gminie Ziębice są okresowym wsparciem dla dzieci i młodzieży wykazujących szczególne uzdolnienia sportowe oraz uczęszczających do przedszko',
+      scope: 'local', place: 'gm. Ziębice', by: ['residence','study'],
+      title: 'Stypendia sportowe w Gminie Ziębice',
+      org: 'Urząd Gminy Ziębice',
+      role: ['uczen','student'], region: ['dolnośląskie'], type: ['sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '14.09.2026', updated: '15.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendia-sportowe-w-gminie-ziebice/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100000', status: 'open',
+      desc: 'Stypendia Wójta Gminy Grębocice są formą wsparcia dla uzdolnionych uczniów szkół podstawowych i ponadpodstawowych oraz studentów.',
+      scope: 'local', place: 'gm. Grębocice', by: ['residence'],
+      title: 'Stypendia Wójta Gminy Grębocice dla uczniów i studentów',
+      org: 'Urząd Gminy Grębocice',
+      role: ['uczen','student'], region: ['dolnośląskie'], type: ['artystyczne','naukowe','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '15.09.2026', updated: '09.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendia-wojta-gminy-grebocice-dla-uczniow-i-studentow/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100171', status: 'open',
+      desc: 'SONATA BIS 16 to konkurs Narodowego Centrum Nauki na projekty badawcze mające na celu powołanie nowego zespołu badawczego prowadzącego badania naukowe o charakterze podstawowym.',
+      scope: 'wide', place: null, by: ['other'],
+      title: 'SONATA BIS 16 – projekty badawcze dla nowych zespołów',
+      org: 'Narodowe Centrum Nauki',
+      role: ['student'], region: ['ogólnopolskie'], type: ['naukowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '15.09.2026', updated: '23.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/sonata-bis-16-projekty-badawcze-dla-nowych-zespolow/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100287', status: 'open',
+      desc: 'Fundusz Stypendialny Śląska Cieszyńskiego działa przy Zarządzie Głównym Macierzy Ziemi Cieszyńskiej.',
+      scope: 'local', place: 'pow. cieszyński', by: ['residence'],
+      title: 'Fundusz Stypendialny Śląska Cieszyńskiego',
+      org: 'Macierz Ziemi Cieszyńskiej',
+      role: ['uczen','student'], region: ['śląskie'], type: ['artystyczne','naukowe','socjalne'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '15.09.2026', updated: '01.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/fundusz-stypendialny-slaska-cieszynskiego-2/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100436', status: 'open',
+      desc: 'Stypendium Primus 2026 Fundacji Uniwersytetu Opolskiego jest programem jednorazowych stypendiów dla studentów i doktorantów Uniwersytetu Opolskiego.',
+      scope: 'study', place: 'Uniwersytet Opolski', by: ['study'],
+      title: 'Stypendium Primus 2026',
+      org: 'Fundacja Uniwersytetu Opolskiego',
+      role: ['student'], region: ['opolskie'], type: ['naukowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '15.09.2026', updated: '06.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-primus-2026-fundacji-uniwersytetu-opolskiego/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100064', status: 'open',
+      desc: 'Stypendium Prezydenta Miasta Łodzi to program stypendialny dla osób, które w październiku 2026 roku podejmą studia na pierwszym roku studiów stacjonarnych na łó',
+      scope: 'study', place: 'łódzkie uczelnie', by: ['study'],
+      title: 'Stypendium Prezydenta Miasta Łodzi',
+      org: 'Urząd Miasta Łodzi',
+      role: ['student'], region: ['łódzkie'], type: ['artystyczne','naukowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '18.09.2026', updated: '09.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-prezydenta-miasta-lodzi-2/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100354', status: 'open',
+      desc: 'Program stypendialny Młodzi w Łodzi jest skierowany do wyjątkowo uzdolnionych maturzystów, którzy planują rozpocząć studia na łódzkich uczelniach.',
+      scope: 'study', place: 'łódzkie uczelnie', by: ['study'],
+      title: 'Program stypendialny Młodzi w Łodzi',
+      org: 'Urząd Miasta Łodzi',
+      role: ['student'], region: ['łódzkie'], type: ['artystyczne','naukowe','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '18.09.2026', updated: '30.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendialny-mlodzi-w-lodzi/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100343', status: 'open',
+      desc: 'Program Stypendialny Rotary Club Olsztyn 2026/2027 wspiera młode, uzdolnione osoby z Warmii i Mazur w dalszej edukacji i rozwijaniu talentów.',
+      scope: 'local', place: 'Warmia i Mazury (okolice Olsztyna)', by: ['residence'],
+      title: 'Program Stypendialny Rotary Club Olsztyn 2026/2027',
+      org: 'Stowarzyszenie Rotary Club Olsztyn',
+      role: ['uczen','student'], region: ['warmińsko-mazurskie'], type: ['artystyczne','naukowe','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '20.09.2026', updated: '29.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendialny-rotary-club-olsztyn-2026-2027/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100049', status: 'open',
+      desc: 'Program stypendialny xFuture Exact x Forestall jest skierowany do kandydatów na studia I stopnia lub jednolite oraz do studentów kierunków inżynieryjno-technicz',
+      scope: 'study', place: 'kier. inżynieryjno-techniczne (uczelnie w PL i za granicą)', by: ['study'], locationFree: true,
+      title: 'Program stypendialny xFuture 2026/2027',
+      org: 'Exact Forestall S.A.',
+      role: ['student'], region: ['ogólnopolskie'], type: ['naukowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '30.09.2026', updated: '08.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/program-stypendialny-xfuture-2026-2027/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100406', status: 'open',
+      desc: 'Stypendium Fundacji Rodziny Maciejko to program wspierający uzdolnionych matematycznie absolwentów i absolwentki szkół średnich rozpoczynających studia na Wydzi',
+      scope: 'study', place: 'WMiNI Politechniki Warszawskiej', by: ['study'],
+      title: 'Stypendium Fundacji Rodziny Maciejko',
+      org: 'Fundacja Rodziny Maciejko',
+      role: ['student'], region: ['ogólnopolskie'], type: ['naukowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '30.09.2026', updated: '02.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-fundacji-rodziny-maciejko/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100641', status: 'open',
+      desc: 'Gmina Ciechocin prowadzi nabór wniosków o jednorazowe stypendium motywacyjne Wójta Gminy Ciechocin.',
+      scope: 'local', place: 'gm. Ciechocin', by: ['residence','study'],
+      title: 'Jednorazowe stypendium motywacyjne Wójta Gminy Ciechocin',
+      org: 'Urząd Gminy Ciechocin',
+      role: ['uczen','student'], region: ['kujawsko-pomorskie'], type: ['artystyczne','naukowe','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '30.09.2026', updated: '21.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-wojta-gminy-ciechocin-2026/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100654', status: 'open',
+      desc: 'Stypendium Wójta Gminy Świerklany jest przeznaczone dla uzdolnionych dzieci i młodzieży zamieszkałych na terenie gminy Świerklany.',
+      scope: 'local', place: 'gm. Świerklany', by: ['residence'],
+      title: 'Stypendium Wójta Gminy Świerklany 2026',
+      org: 'Urząd Gminy Świerklany',
+      role: ['uczen','student'], region: ['śląskie'], type: ['naukowe','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '30.09.2026', updated: '22.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-wojta-gminy-swierklany-2026/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100224', status: 'open',
+      desc: 'Stypendium m.st. Warszawy im.',
+      scope: 'study', place: 'szkoły/uczelnie w Warszawie', by: ['study'],
+      title: 'Stypendium m.st. Warszawy im. Jana Pawła II',
+      org: 'Centrum Myśli Jana Pawła II',
+      role: ['student'], region: ['mazowieckie'], type: ['artystyczne','naukowe','socjalne','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '10.10.2026', updated: '24.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendium-m-st-warszawy-im-jana-pawla-ii-dla-studentow-3/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100643', status: 'open',
+      desc: 'Fundacja Koźmińskich prowadzi program stypendialny dla studentek i studentów Akademii Leona Koźmińskiego.',
+      scope: 'study', place: 'Akademia Leona Koźmińskiego', by: ['study'],
+      title: 'Stypendia Fundacji Koźmińskich 2026/2027',
+      org: 'Fundacja Koźmińskich',
+      role: ['student'], region: ['ogólnopolskie'], type: ['artystyczne','naukowe','socjalne','sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '31.10.2026', updated: '21.07.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendia-fundacji-kozminskich-2026-2027/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+    {
+      id: 'p100066', status: 'open',
+      desc: 'Stypendia sportowe Wójta Gminy Rudziniec są przyznawane zawodnikom za znaczące wyniki sportowe osiągnięte w 2026 roku.',
+      scope: 'local', place: 'gm. Rudziniec', by: ['residence'],
+      title: 'Stypendia sportowe Wójta Gminy Rudziniec',
+      org: 'Urząd Gminy Rudziniec',
+      role: ['uczen','student'], region: ['śląskie'], type: ['sportowe'],
+      amount: 'kwota i szczegóły u organizatora', deadline: '31.12.2026', updated: '09.06.2026',
+      link: 'https://www.mojestypendium.pl/stypendium_krajowe/stypendia-sportowe-wojta-gminy-rudziniec/',
+      extra: [
+        {label:'Dokładne warunki (progi, dochód, dokumenty) ustala organizator', req:'Sprawdź regulamin na stronie programu'},
+      ]
+    },
+  ];
+
+  const ARTICLES = [
+    {
+      status: 'article', badge: 'Do poczytania',
+      title: 'Zanim złożysz wniosek — krótki przewodnik',
+      org: 'Fundacja Dobra Sieć — materiał własny',
+      note: 'Jak przygotować dobry wniosek, udokumentować osiągnięcia i spokojnie przejść przez rozmowę. Przyda się przy każdym programie, o który będziesz się starać.'
+    },
+    {
+      status: 'article', badge: 'Wskazówka',
+      title: 'Sprawdź też lokalnie — u Ciebie w okolicy',
+      org: 'Fundacja Dobra Sieć — wskazówka',
+      note: 'Zajrzyj na stronę swojego urzędu gminy, miasta i urzędu marszałkowskiego oraz do pełnej wyszukiwarki na mojestypendium.pl. Lokalne stypendia bywają perełkami, o których mało kto wie.'
+    },
+    {
+      status: 'article', badge: 'Do poczytania',
+      title: 'Nie tym razem? To nie koniec drogi',
+      org: 'Fundacja Dobra Sieć — poradnik „Spróbuj jeszcze raz”',
+      link: 'https://jeszczeraz.mojestypendium.pl/',
+      note: 'Odmowa boli, ale wielu stypendystów usłyszało „nie” zanim usłyszało „tak”. Ten poradnik pomaga spokojnie przeanalizować wniosek, wyciągnąć wnioski i spróbować ponownie — mądrzej.'
+    },
+  ];
+
+  // Bezpieczny dobór uzupełnień: nigdy nie powtarza tej samej pozycji.
+  // Jeśli kiedyś potrzeba będzie więcej niż jest w puli, pokaże mniej — nie zduplikuje.
+  function pickArticles(need) {
+    return ARTICLES.slice(0, Math.max(0, need));
+  }
+
+  const REGION_LABELS = {
+    'dolnośląskie': 'Dolnośląskie',
+    'kujawsko-pomorskie': 'Kujawsko-pomorskie',
+    'lubelskie': 'Lubelskie',
+    'lubuskie': 'Lubuskie',
+    'łódzkie': 'Łódzkie',
+    'małopolskie': 'Małopolskie',
+    'mazowieckie': 'Mazowieckie',
+    'opolskie': 'Opolskie',
+    'podkarpackie': 'Podkarpackie',
+    'podlaskie': 'Podlaskie',
+    'pomorskie': 'Pomorskie',
+    'śląskie': 'Śląskie',
+    'świętokrzyskie': 'Świętokrzyskie',
+    'warmińsko-mazurskie': 'Warmińsko-mazurskie',
+    'wielkopolskie': 'Wielkopolskie',
+    'zachodniopomorskie': 'Zachodniopomorskie',
+    'ogólnopolskie': 'Ogólnopolskie / cała Polska',
+  };
+  const TYPE_LABELS = {
+    socjalne: 'Trudna sytuacja materialna',
+    naukowe: 'Bardzo dobre wyniki w nauce',
+    sportowe: 'Osiągnięcia sportowe',
+    artystyczne: 'Osiągnięcia artystyczne',
+    inne: 'Coś innego — np. działalność społeczna, wolontariat, zaangażowanie pozaszkolne',
+  };
+  const ROLE_LABELS = { uczen: 'Uczeń/uczennica ostatniej klasy', student: 'Student/studentka' };
+
+  const QUESTIONS = [
+    { key: 'role', bot: 'Cześć! 👋 Miło Cię tu widzieć. Zanim poszukam czegoś sensownego, chciałbym Cię trochę poznać — kim jesteś?', options: [
+      {v:'uczen', l:'Uczeń/uczennica ostatniej klasy'}, {v:'student', l:'Student/studentka'}
+    ]},
+    { key: 'regions', multi: true, bot: 'Dzięki! A z jakim regionem jesteś związany/a — przez miejsce zamieszkania lub miejsce nauki? Część stypendiów patrzy na to, gdzie mieszkasz, a część na to, gdzie się uczysz. Zaznacz wszystkie województwa, które Cię dotyczą (np. gdzie mieszkasz oraz gdzie studiujesz), a jak szukasz też szerzej — dorzuć „ogólnopolskie".', options: [
+      {v:'dolnośląskie', l:'Dolnośląskie'}, {v:'kujawsko-pomorskie', l:'Kujawsko-pomorskie'},
+      {v:'lubelskie', l:'Lubelskie'}, {v:'lubuskie', l:'Lubuskie'},
+      {v:'łódzkie', l:'Łódzkie'}, {v:'małopolskie', l:'Małopolskie'},
+      {v:'mazowieckie', l:'Mazowieckie'}, {v:'opolskie', l:'Opolskie'},
+      {v:'podkarpackie', l:'Podkarpackie'}, {v:'podlaskie', l:'Podlaskie'},
+      {v:'pomorskie', l:'Pomorskie'}, {v:'śląskie', l:'Śląskie'},
+      {v:'świętokrzyskie', l:'Świętokrzyskie'}, {v:'warmińsko-mazurskie', l:'Warmińsko-mazurskie'},
+      {v:'wielkopolskie', l:'Wielkopolskie'}, {v:'zachodniopomorskie', l:'Zachodniopomorskie'},
+      {v:'ogólnopolskie', l:'Ogólnopolskie / cała Polska'},
+    ]},
+    { key: 'types', multi: true, bot: 'Ostatnia rzecz, i chyba najważniejsza — czym się wyróżniasz albo co jest dla Ciebie ważne? Wybierz wszystko, co pasuje, może być więcej niż jedno:', options: [
+      {v:'naukowe', l:'Bardzo dobre wyniki w nauce'},
+      {v:'sportowe', l:'Osiągnięcia sportowe'},
+      {v:'artystyczne', l:'Osiągnięcia artystyczne'},
+      {v:'socjalne', l:'Trudna sytuacja materialna'},
+      {v:'inne', l:'Coś innego (działalność społeczna, wolontariat…)'},
+    ]},
+  ];
+
+  let answers = {};
+  let step = 0;
+  const chatEl = document.getElementById('ds-chat');
+  const resultsBox = document.getElementById('ds-results-box');
+  const resultsLabel = document.getElementById('ds-results-label');
+
+  function addBubble(text, who) {
+    const row = document.createElement('div');
+    row.className = 'ds-bubble-row ' + who;
+    const b = document.createElement('div');
+    b.className = 'ds-bubble';
+    b.textContent = text;
+    row.appendChild(b);
+    chatEl.appendChild(row);
+  }
+
+  function askStep(i) {
+    if (i >= QUESTIONS.length) { finish(); return; }
+    const q = QUESTIONS[i];
+    addBubble(q.bot, 'bot');
+    const optRow = document.createElement('div');
+    optRow.className = 'ds-options';
+
+    if (q.multi) {
+      const selected = new Set();
+      const btns = q.options.map(o => {
+        const btn = document.createElement('button');
+        btn.className = 'ds-option-btn';
+        btn.textContent = o.l;
+        btn.onclick = () => {
+          if (selected.has(o.v)) { selected.delete(o.v); btn.style.background = ''; btn.style.color = ''; btn.style.borderColor = ''; }
+          else { selected.add(o.v); btn.style.background = 'var(--match)'; btn.style.color = '#fff'; btn.style.borderColor = 'var(--match)'; }
+          confirmBtn.disabled = selected.size === 0;
+          confirmBtn.style.opacity = selected.size === 0 ? '0.5' : '1';
+        };
+        optRow.appendChild(btn);
+        return btn;
+      });
+      const confirmRow = document.createElement('div');
+      confirmRow.className = 'ds-confirm-row';
+      const confirmBtn = document.createElement('button');
+      confirmBtn.className = 'ds-confirm-btn';
+      confirmBtn.textContent = (i === QUESTIONS.length - 1) ? 'Gotowe, pokaż propozycje →' : 'Dalej →';
+      confirmBtn.style.opacity = '0.5';
+      confirmBtn.disabled = true;
+      confirmBtn.onclick = () => {
+        if (selected.size === 0) return;
+        const chosen = q.options.filter(o => selected.has(o.v));
+        optRow.remove();
+        confirmRow.remove();
+        addBubble(chosen.map(o => o.l).join(', '), 'user');
+        answers[q.key] = Array.from(selected);
+        step = i + 1;
+        askStep(step);
+      };
+      confirmRow.appendChild(confirmBtn);
+      chatEl.appendChild(optRow);
+      chatEl.appendChild(confirmRow);
+      return;
+    }
+
+    q.options.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'ds-option-btn';
+      btn.textContent = o.l;
+      btn.onclick = () => {
+        optRow.remove();
+        addBubble(o.l, 'user');
+        answers[q.key] = o.v;
+        step = i + 1;
+        askStep(step);
+      };
+      optRow.appendChild(btn);
+    });
+    chatEl.appendChild(optRow);
+  }
+
+  function scoreEntry(e, a) {
+    if (!e.role.includes(a.role)) return null; // role mismatch = never shown
+    let regionScore = 0, regionMatched = false, exactRegion = false, matchedRegion = null;
+    // user may pick several places; check if any of them exactly matches the program's region
+    const exactHit = a.regions.find(r => r !== 'ogólnopolskie' && e.region.includes(r));
+    if (exactHit) { regionScore = 2; regionMatched = true; exactRegion = true; matchedRegion = exactHit; }
+    else if (e.region.includes('ogólnopolskie')) { regionScore = 1; regionMatched = true; }
+    if (!regionMatched) return null; // geography is a real eligibility condition, not optional
+    const matchedTypes = a.types.filter(t => e.type.includes(t));
+    if (matchedTypes.length === 0) return null; // must also share at least one real interest
+    // tier: wide (ogólnopolskie / whole-voivodeship) = high confidence you can apply;
+    //       local/study-restricted = show lower, ask user to check the specific condition
+    // locationFree = warunek dotyczy kierunku, nie miejsca → nie jest lokalny, trafia do Tier 1
+    const narrow = !e.locationFree && (e.scope === 'local' || e.scope === 'study');
+    const tier = narrow ? 'check' : 'sure';
+    const scopeBonus = narrow ? 0 : 3; // wide offers rank above narrow ones
+    return { score: matchedTypes.length * 2 + regionScore + scopeBonus, regionMatched, typeMatched: true, exactRegion, matchedRegion, matchedTypes, tier };
+  }
+
+  const SCOPE_LABEL = {
+    residence: (place) => ({cls:'residence', icon:'🏠', text: place ? `Dla osób mieszkających: ${place}` : 'Zależy od miejsca zamieszkania'}),
+    study:     (place) => ({cls:'study', icon:'🎓', text: place ? `Dla osób uczących się: ${place} (miejsce zamieszkania bez znaczenia)` : 'Zależy od miejsca nauki'}),
+    both:      (place) => ({cls:'residence', icon:'🏠🎓', text: place ? `Dla mieszkających lub uczących się: ${place}` : 'Zależy od miejsca zamieszkania lub nauki'}),
+  };
+
+  function scopeLabelFor(e) {
+    if (e.scope !== 'local' && e.scope !== 'study') return null;
+    const by = e.by || [];
+    if (e.scope === 'study' || (by.includes('study') && !by.includes('residence'))) return SCOPE_LABEL.study(e.place);
+    if (by.includes('residence') && by.includes('study')) return SCOPE_LABEL.both(e.place);
+    return SCOPE_LABEL.residence(e.place);
+  }
+
+  function buildConfirmed(e, a, m) {
+    const list = [];
+    list.push({text: ROLE_LABELS[a.role], req: 'Grupa docelowa programu obejmuje: ' + e.role.map(r=>ROLE_LABELS[r]).join(', ')});
+    if (m.exactRegion) {
+      list.push({text: REGION_LABELS[m.matchedRegion], req: 'Zasięg programu: ' + e.region.map(r=>REGION_LABELS[r]||r).join(', ')});
+    } else if (m.regionMatched) {
+      list.push({text: 'Program ogólnopolski', req: 'Dostępny niezależnie od miejsca zamieszkania'});
+    }
+    m.matchedTypes.forEach(t => {
+      list.push({text: TYPE_LABELS[t], req: 'Rodzaj stypendium obejmuje: ' + e.type.map(x=>TYPE_LABELS[x]).join(', ')});
+    });
+    return list;
+  }
+
+  // Wyciąga datę DD.MM.YYYY z pola deadline (także z prefiksem, np. "Nabór zamknięty 20.07.2026").
+  // Zwraca porównywalną liczbę RRRRMMDD albo Infinity, gdy brak daty (trafia na koniec listy).
+  function deadlineKey(e) {
+    const m = (e.deadline || '').match(/(\d{2})\.(\d{2})\.(\d{4})/);
+    if (!m) return Infinity;
+    return parseInt(m[3] + m[2] + m[1], 10);
+  }
+  // Sort: najbliższy termin najwyżej; przy równych terminach decyduje wyższy score.
+  function byDeadlineThenScore(a, b) {
+    const da = deadlineKey(a.e), db = deadlineKey(b.e);
+    if (da !== db) return da - db;
+    return b.m.score - a.m.score;
+  }
+
+  function finish() {
+    const typesText = answers.types.map(t => TYPE_LABELS[t]).join(', ');
+    const regionsText = answers.regions.map(r => REGION_LABELS[r]).join(', ');
+    addBubble('Super, dzięki za odpowiedzi! Szukam czegoś dla: ' + ROLE_LABELS[answers.role] + ' · ' + regionsText + ' · ' + typesText + '. Chwilka…', 'bot');
+
+    const restartRow = document.createElement('div');
+    const restartBtn = document.createElement('button');
+    restartBtn.className = 'ds-restart';
+    restartBtn.textContent = '↺ zacznij od nowa z innymi odpowiedziami';
+    restartBtn.onclick = restart;
+    restartRow.appendChild(restartBtn);
+    chatEl.appendChild(restartRow);
+
+    const scored = DB.map(e => {
+      const m = scoreEntry(e, answers);
+      return m ? {e, m} : null;
+    }).filter(Boolean).sort((a,b) => b.m.score - a.m.score);
+
+    const openSure  = scored.filter(x => x.e.status === 'open' && x.m.tier === 'sure').sort(byDeadlineThenScore);
+    const openCheck = scored.filter(x => x.e.status === 'open' && x.m.tier === 'check').sort(byDeadlineThenScore);
+    const expired   = scored.filter(x => x.e.status === 'expired');
+    const openTotal = openSure.length + openCheck.length;
+
+    resultsLabel.style.display = 'flex';
+    resultsBox.innerHTML = '';
+
+    if (openTotal === 0) {
+      const banner = document.createElement('div');
+      banner.className = 'ds-empty-banner';
+      banner.innerHTML = '<b>Na razie nie znaleźliśmy otwartego naboru dokładnie dla Ciebie — i to normalne.</b><span>Nabory pojawiają się przez cały rok. Poniżej podpowiadamy, co możesz zrobić już teraz.</span>';
+      resultsBox.appendChild(banner);
+    }
+
+    const labelText = openTotal > 3
+      ? `Znaleźliśmy ${openTotal} stypendiów — sprawdź, czy pasują do Ciebie`
+      : 'Propozycje dla Ciebie';
+    if (resultsLabel.childNodes.length && resultsLabel.childNodes[0].nodeType === 3) {
+      resultsLabel.childNodes[0].nodeValue = labelText;
+    } else {
+      resultsLabel.insertBefore(document.createTextNode(labelText), resultsLabel.firstChild);
+    }
+
+    // Tier 1 — offers you can most likely apply to (nationwide / whole voivodeship)
+    if (openSure.length) {
+      resultsBox.appendChild(tierHead('Najlepiej dopasowane — najprawdopodobniej możesz aplikować', ''));
+      openSure.forEach(({e, m}) => resultsBox.appendChild(renderCard(e, m, answers)));
+    }
+
+    // Tier 2 — geographically/studially narrow: show, but ask user to verify the condition
+    if (openCheck.length) {
+      resultsBox.appendChild(tierHead('Lokalne w Twoim regionie', 'sprawdź, czy warunek miejsca (zamieszkanie / nauka) dotyczy właśnie Ciebie', 'local'));
+      openCheck.forEach(({e, m}) => resultsBox.appendChild(renderCard(e, m, answers)));
+    }
+
+    // Never empty: if fewer than 3 open in total, top up with expired + readings
+    if (openTotal < 3) {
+      const topups = expired.slice(0, 3 - openTotal);
+      if (topups.length) {
+        resultsBox.appendChild(tierHead('Warto wrócić w przyszłości', 'nabór już zamknięty, ale program może wrócić'));
+        topups.forEach(({e, m}) => resultsBox.appendChild(renderCard(e, m, answers)));
+      }
+      const stillNeed = 3 - openTotal - topups.length;
+      pickArticles(stillNeed).forEach(a => resultsBox.appendChild(renderArticle(a)));
+    }
+  }
+
+  function tierHead(title, note, cls) {
+    const el = document.createElement('p');
+    el.className = 'ds-tier-head' + (cls ? ' ' + cls : '');
+    el.innerHTML = note ? `${title} <span class="ds-tier-note">— ${note}</span>` : title;
+    return el;
+  }
+
+  function renderCard(e, m, a) {
+    const wrap = document.createElement('div');
+    wrap.className = 'ds-card';
+    const extraHtml = (e.extra||[]).map(c => `<li>${c.label}<span class="req">${c.req}</span></li>`).join('');
+    const recurringHtml = e.recurring ? `<div class="ds-recurring-note">${e.recurring}</div>` : '';
+    const matchNote = `Dopasowano ${m.matchedTypes.length} z ${a.types.length} zaznaczonych zainteresowań`
+      + (m.exactRegion ? ' · Twoje województwo pasuje dokładnie' : (m.regionMatched ? ' · program ogólnopolski' : ''));
+
+    const sl = scopeLabelFor(e);
+    const scopeHtml = sl ? `<span class="ds-scope-label ${sl.cls}">${sl.icon} ${sl.text}</span>` : '';
+
+    wrap.innerHTML = `
+      <div class="ds-card-head">
+        <div>
+          <p class="ds-card-title">${e.title}</p>
+          <p class="ds-card-org">${e.org}</p>
+        </div>
+        <span class="ds-badge ${e.status}">${e.status === 'open' ? 'Nabór otwarty' : 'Nabór zamknięty'}</span>
+      </div>
+      <div class="ds-card-body">
+        ${scopeHtml}
+        ${e.desc ? `<p class="ds-desc">${e.desc}</p>` : ''}
+        <p class="ds-match-note">${matchNote}</p>
+        ${extraHtml ? `<p class="ds-crit-label">Dodatkowe wymogi organizatora — sprawdź osobno</p><ul class="ds-criteria extra">${extraHtml}</ul>` : ''}
+        <div class="ds-meta-row">
+          <div><span>Kwota</span><b>${e.amount}</b></div>
+          <div><span>Termin</span><b>${e.deadline}</b></div>
+        </div>
+      </div>
+      ${recurringHtml}
+      <div class="ds-card-footer">
+        <a class="ds-cta" href="${e.link}" target="_blank" rel="noopener">Sprawdź szczegóły na naszej stronie →</a>
+        <span class="ds-source">źródło: Moje Stypendium · aktualizacja w bazie: ${e.updated}</span>
+      </div>
+    `;
+    return wrap;
+  }
+
+  function renderArticle(article) {
+    const wrap = document.createElement('div');
+    wrap.className = 'ds-card';
+    wrap.innerHTML = `
+      <div class="ds-card-head">
+        <div>
+          <p class="ds-card-title">${article.title}</p>
+          <p class="ds-card-org">${article.org}</p>
+        </div>
+        <span class="ds-badge article">${article.badge}</span>
+      </div>
+      <div class="ds-card-body">
+        <p class="ds-article-note">${article.note}</p>
+        ${article.link ? `<a class="ds-card-link" href="${article.link}" target="_blank" rel="noopener noreferrer">Przeczytaj poradnik →</a>` : ''}
+      </div>
+    `;
+    return wrap;
+  }
+
+  function restart() {
+    answers = {}; step = 0;
+    chatEl.innerHTML = '';
+    resultsBox.innerHTML = '';
+    resultsLabel.style.display = 'none';
+    askStep(0);
+  }
+
+  askStep(0);
+})();
+</script>
